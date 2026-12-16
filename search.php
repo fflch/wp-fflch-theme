@@ -26,6 +26,7 @@ get_header(); ?>
                 </header>
 
                 <?php if (have_posts()) : ?>
+                    <div class="post-list">
                     <?php while (have_posts()) : the_post(); ?>
                         <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
                             <header class="entry-header">
@@ -45,6 +46,7 @@ get_header(); ?>
                             </div>
                         </article>
                     <?php endwhile; ?>
+                    </div>
 
                     <div class="pagination">
                         <?php

@@ -28,13 +28,13 @@ get_header(); ?>
                     <div class="page-content">
                         <p><?php _e('O conteúdo que você procura não existe ou foi movido.', 'wp-fflch-theme'); ?></p>
 
-                        <div style="margin: 30px 0;">
+                        <div class="error-404__actions">
                             <a href="<?php echo esc_url(home_url('/')); ?>" class="button">
                                 <?php _e('Voltar para a página inicial', 'wp-fflch-theme'); ?>
                             </a>
                         </div>
 
-                        <div style="margin: 30px 0;">
+                        <div class="error-404__actions">
                             <h3><?php _e('Pesquisar:', 'wp-fflch-theme'); ?></h3>
                             <?php get_search_form(); ?>
                         </div>
