@@ -157,23 +157,4 @@ function escapeSelector(str) {
 
 })(jQuery);
 
-/** 
- * Botão Voltar ao Topo
- * Esconde o botão no início da página e mostra quando o scroll desce mais de 200px
- */
-
-jQuery('.btn-btt').smoothScroll({speed: 1000});
-
-jQuery(window).scroll(function() {
-    if (jQuery(window).scrollTop() > 200) {
-        jQuery('.btn-btt').show();
-    } else {
-        jQuery('.btn-btt').hide();
-    }
-}).resize(function() {
-    if (jQuery(window).scrollTop() > 200) {
-        jQuery('.btn-btt').show();
-    } else {
-        jQuery('.btn-btt').hide();
-    }
-});
+/* O botão "Voltar ao topo" é controlado em js/scripts.js */

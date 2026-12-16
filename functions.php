@@ -9,6 +9,9 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+require_once get_template_directory() . '/inc/palettes.php';
+require_once get_template_directory() . '/inc/customizer.php';
+
 // ============================================
 // 1. CONFIGURAÇÕES DO TEMA
 // ============================================
@@ -51,8 +54,12 @@ function wp_fflch_theme_setup()
 
     // Suporte a personalização de cores
     add_theme_support('custom-background', array(
-        'default-color' => 'f5f5f5',
+        'default-color' => '',
     ));
+
+    // Embeds responsivos e estilos padrão dos blocos
+    add_theme_support('responsive-embeds');
+    add_theme_support('wp-block-styles');
 
     // Suporte a largura de conteúdo
     global $content_width;
@@ -71,9 +78,10 @@ function wp_fflch_theme_scripts()
     $theme_dir = get_template_directory_uri();
 
     // CSS
-    wp_enqueue_style('wp-fflch-style', get_stylesheet_uri(), array(), '2.0.0');
+    $version = wp_get_theme()->get('Version');
+    wp_enqueue_style('google-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap', array(), null);
+    wp_enqueue_style('wp-fflch-style', get_stylesheet_uri(), array(), $version);
     wp_enqueue_style('font-awesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css', array(), '6.4.0');
-    wp_enqueue_style('google-fonts', 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap', array(), null);
 
     // Carrega todos os JS da pasta /js/
     $js_files = glob(get_template_directory() . '/js/*.js');
@@ -103,7 +111,7 @@ function wp_fflch_theme_scripts()
                 $handle,
                 $theme_dir . '/js/' . basename($file),
                 $deps,
-                '2.0.0',
+                $version,
                 true
             );
         }
@@ -550,6 +558,11 @@ class WpFFLCH_Walker_Nav_Menu extends Walker_Nav_Menu
         $item_output .= '<a' . $attributes . '>';
         $item_output .= $args->link_before . $title . $args->link_after;
         $item_output .= '</a>';
+        if (in_array('menu-item-has-children', $classes, true)) {
+            $item_output .= '<button type="button" class="submenu-toggle" aria-expanded="false" aria-label="'
+                . esc_attr(sprintf(__('Abrir submenu de %s', 'wp-fflch-theme'), wp_strip_all_tags($title)))
+                . '"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+        }
         $item_output .= $args->after;
 
         $output .= apply_filters('walker_nav_menu_start_el', $item_output, $item, $depth, $args);
